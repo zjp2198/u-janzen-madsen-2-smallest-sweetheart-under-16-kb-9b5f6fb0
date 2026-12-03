@@ -32,8 +32,8 @@ def f(d):
  a='Oh ' if len(h)%2 else ''
  p=f"{a}{n}, {w}! "+(f"I remember {' and '.join(R)}." if R else 'Tell me more.')
  return{'reply':p,'remember':['mentioned '+' and '.join(e)] if e else []}
-os.makedirs('/output',exist_ok=True)
-for fn in os.listdir('/input'):
+os.makedirs(O:=os.environ.get('MAKEFUN_OUTPUT_DIR','/output'),exist_ok=True)
+for fn in os.listdir(I:=os.environ.get('MAKEFUN_INPUT_DIR','/input')):
  if fn.endswith('.in'):
-  d=json.load(open('/input/'+fn,encoding='utf-8'))
-  json.dump(f(d),open('/output/'+fn[:-3]+'.out','w',encoding='utf-8'))
+  d=json.load(open(I+'/'+fn,encoding='utf-8'))
+  json.dump(f(d),open(O+'/'+fn[:-3]+'.out','w',encoding='utf-8'))
